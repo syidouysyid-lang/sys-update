@@ -16,14 +16,17 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Accept Android SDK licenses
-        run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.1.2
+
+      - name: Accept SDK licenses
+        run: |
+          SDKMAN=$(find $ANDROID_HOME -name sdkmanager -type f 2>/dev/null | head -n 1)
+          if [ -n "$SDKMAN" ]; then
+            yes | "$SDKMAN" --licenses || true
+          fi
 
       - name: Build APK
         run: gradle assembleRelease --no-daemon --stacktrace
