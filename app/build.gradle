@@ -29,5 +29,4 @@ android {
 }
 
 dependencies {
-    implementation 'com.google.firebase:firebase-database:20.0.6'
 }
